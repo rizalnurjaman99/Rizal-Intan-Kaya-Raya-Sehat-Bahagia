@@ -9,11 +9,13 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Anggaran R&I" />
-  <title>Anggaran Bulanan Keluarga — Rizal & Intan</title>
+  <title>Anggaran Bulanan Keluarga — Rizal &amp; Intan</title>
 
-  <!-- Monogram R&I App Icon (Statis SVG, aman dari freeze/force close) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='116' fill='%237B1E3A'/%3E%3Crect x='26' y='26' width='460' height='460' rx='96' fill='none' stroke='%23C59B27' stroke-width='12'/%3E%3Ctext x='256' y='296' text-anchor='middle' font-family='Georgia, serif' font-size='154' font-weight='700' fill='%23F7E5A8' letter-spacing='-4'%3ER%26I%3C/text%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='116' fill='%237B1E3A'/%3E%3Crect x='26' y='26' width='460' height='460' rx='96' fill='none' stroke='%23C59B27' stroke-width='12'/%3E%3Ctext x='256' y='296' text-anchor='middle' font-family='Georgia, serif' font-size='154' font-weight='700' fill='%23F7E5A8' letter-spacing='-4'%3ER%26I%3C/text%3E%3C/svg%3E" />
+  <!-- PWA Manifest & Static PNG Icons (Aman dari freeze / force close) -->
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png" />
 
   <style>
     :root {
@@ -66,16 +68,14 @@
     .brand { display: flex; align-items: center; gap: 14px; }
 
     .monogram-mark {
-      width: 52px; height: 52px; border-radius: 14px;
+      width: 56px; height: 56px; border-radius: 14px;
       background: rgba(255, 255, 255, 0.12);
       border: 2px solid var(--gold);
-      color: #F8E6A8;
-      display: inline-flex; align-items: center; justify-content: center;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.15rem; font-weight: 700; letter-spacing: -0.03em;
+      overflow: hidden;
       flex-shrink: 0;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
     }
+    .monogram-mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .brand h1 { font-size: 1.65rem; font-weight: 700; letter-spacing: -0.02em; }
     .brand p { font-size: 0.92rem; color: #F3E5E9; margin-top: 4px; }
@@ -249,7 +249,7 @@
     }
     @media (max-width: 640px) {
       .app-header { padding: 22px 16px 56px; }
-      .monogram-mark { width: 46px; height: 46px; font-size: 1.02rem; }
+      .monogram-mark { width: 48px; height: 48px; }
       .brand h1 { font-size: 1.35rem; }
       .summary-grid, .form-grid { grid-template-columns: 1fr; }
       .col-1, .col-2, .col-3, .col-4, .col-8 { grid-column: span 1; }
@@ -270,7 +270,9 @@
   <header class="app-header">
     <div class="header-inner">
       <div class="brand">
-        <div class="monogram-mark" aria-hidden="true">R&amp;I</div>
+        <div class="monogram-mark" aria-hidden="true">
+          <img src="./icon-192.png" alt="Monogram R&amp;I" />
+        </div>
         <div>
           <h1>Anggaran Bulanan Keluarga</h1>
           <p>Mulai Februari 2027 &bull; Rizal &amp; Intan</p>
@@ -740,7 +742,7 @@
         const expRows = state.expenses.length ? state.expenses.map(e => `<tr><td>${esc(e.date)}</td><td>${esc(e.categoryName)}</td><td>${esc(e.desc)}</td><td style="text-align:right;">${e.amount}</td></tr>`).join("") : `<tr><td colspan="4">Tidak ada data</td></tr>`;
         const savRows = state.savings.length ? state.savings.map(s => `<tr><td>${esc(s.date)}</td><td>${esc(s.type)}</td><td style="text-align:right;">${s.amount}</td></tr>`).join("") : `<tr><td colspan="3">Tidak ada data</td></tr>`;
         const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"/></head><body><table border="1" cellspacing="0" cellpadding="6"><tr><th colspan="5" style="background:#7B1E3A;color:#FFFFFF;font-size:16px;">REKAP ANGGARAN BULANAN KELUARGA - RIZAL &amp; INTAN</th></tr><tr><th colspan="5" style="background:#FBF5E2;">Periode: ${esc(label)}</th></tr><tr><td colspan="5"></td></tr><tr><td colspan="2">Total Pemasukan</td><td style="text-align:right;">${t.totalIncome}</td><td colspan="2">${state.incomes.length} sumber</td></tr><tr><td colspan="2">Total Pengeluaran</td><td style="text-align:right;">${t.totalExpense}</td><td colspan="2">${state.expenses.length} transaksi</td></tr><tr><td colspan="2">Total Tabungan &amp; Investasi</td><td style="text-align:right;">${t.totalSaving}</td><td colspan="2">Rasio: ${t.savingRatio}%</td></tr><tr><td colspan="2"><b>Sisa Saldo</b></td><td style="text-align:right;"><b>${t.balance}</b></td><td colspan="2">${t.balance < 0 ? "Defisit" : "Aman"}</td></tr>${incomeRows}${catRows}${expRows}${savRows}</table></body></html>`;
-        const blob = new Blob(["\ufeff", html], { type: "application/vnd.ms-excel;charset=utf-8;" });
+        const blob = new Blob(["﻿", html], { type: "application/vnd.ms-excel;charset=utf-8;" });
         const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `Anggaran_Keluarga_${currentPeriod}.xls`;
         document.body.appendChild(a); a.click(); document.body.removeChild(a); showToast("File Excel (.xls) berhasil diunduh!");
       }
@@ -750,7 +752,8 @@
         state.incomes.forEach(i => rows.push(["Pemasukan", i.date, i.source, "", i.amount]));
         state.expenses.forEach(e => rows.push(["Pengeluaran", e.date, e.categoryName, e.desc, e.amount]));
         state.savings.forEach(s => rows.push(["Tabungan/Investasi", s.date, s.type, "", s.amount]));
-        const blob = new Blob(["\ufeff", rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n")], { type: "text/csv;charset=utf-8;" });
+        const blob = new Blob(["﻿", rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("
+")], { type: "text/csv;charset=utf-8;" });
         const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `Anggaran_Keluarga_${currentPeriod}.csv`;
         document.body.appendChild(a); a.click(); document.body.removeChild(a); showToast("File CSV berhasil diunduh!");
       }
@@ -858,6 +861,12 @@
       setupAutoPoll();
       if (getApiUrl()) flushQueue().then(() => pullFromCloud(true));
       else setSyncStatus("offline", "Offline / Lokal");
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        });
+      }
     })();
   </script>
 </body>
